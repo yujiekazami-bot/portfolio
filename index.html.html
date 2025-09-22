@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glainize Mae Guinir - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #4facfe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        .header {
+            text-align: center;
+            padding: 60px 0;
+            color: white;
+        }
+
+        .name {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #ffffff, #87ceeb, #4169e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle { font-size: 1.2rem; font-weight: 300; color: #e6f3ff; margin-bottom: 40px; }
+
+        .photo-btn {
+            background: linear-gradient(45deg, #0066cc, #4da6ff, #80bfff);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,102,204,0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .photo-btn:hover { transform: translateY(-3px); }
+
+        .gallery { display: none; margin-top: 60px; animation: fadeIn 0.8s ease-in-out; }
+        .gallery.active { display: block; }
+
+        .gallery-header { text-align: center; color: white; margin-bottom: 40px; }
+        .gallery-title { font-size: 2.5rem; font-weight: 600; color: #e6f3ff; }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .photo-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-title {
+            color: #e6f3ff;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .photo-caption {
+            color: #b3d9ff;
+            font-size: 0.95rem;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .back-btn {
+            background: rgba(135, 206, 235, 0.2);
+            border: 2px solid rgba(135, 206, 235, 0.4);
+            padding: 12px 30px;
+            font-size: 1rem;
+            color: #e6f3ff;
+            border-radius: 25px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+        .back-btn:hover { background: rgba(135, 206, 235, 0.3); }
+
+        .modal { display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); }
+        .modal-content { position: relative; margin: auto; width: 90%; max-width: 800px; top: 50%; transform: translateY(-50%); text-align: center; }
+        .modal img { max-width: 100%; max-height: 80vh; border-radius: 15px; }
+        .modal-caption { color: #e6f3ff; font-size: 1.2rem; margin-top: 20px; }
+        .close { position: absolute; top: 15px; right: 35px; color: #e6f3ff; font-size: 40px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <!-- Modal -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">×</span>
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" class="modal-caption"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <h1 class="name">Glainize May Guinir</h1>
+                <p class="subtitle">OPEN KO NA PARA SAYO</p>
+                <button class="photo-btn" onclick="showGallery()">
+                    <i class="fas fa-camera"></i> Click Here to See Photos
+                </button>
+            </div>
+        </div>
+
+        <div class="gallery" id="gallery">
+            <div class="gallery-header">
+                <h2 class="gallery-title">Photo Gallery</h2>
+                <p class="subtitle">A collection of beautiful memories</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="photo-card">
+                    <div class="photo-container" onclick="openModal('C:/html/portfolio/image/c942400f-d4e7-4f13-acec-00368c9c08ce.jpg', 'Elegant Portrait', 'A stunning portrait capturing natural beauty.')">
+                        <img src="C:/html/portfolio/image/c942400f-d4e7-4f13-acec-00368c9c08ce.jpg" alt="Elegant Portrait">
+                    </div>
+                    <h3 class="photo-title">Elegant Portrait</h3>
+                    <p class="photo-caption">A stunning portrait capturing natural beauty.</p>
+                </div>
+                
+                <div class="photo-card">
+                    <div class="photo-container" onclick="openModal('C:/html/portfolio/image/e0bcf29a-19b7-4e83-90b2-f2988ca43823.jpg', 'Artistic Expression', 'An artistic photograph with creative vision.')">
+                        <img src="C:/html/portfolio/image/e0bcf29a-19b7-4e83-90b2-f2988ca43823.jpg" alt="Artistic Expression">
+                    </div>
+                    <h3 class="photo-title">Artistic Expression</h3>
+                    <p class="photo-caption">An artistic photograph showcasing creativity.</p>
+                </div>
+                
+                <div class="photo-card">
+                    <div class="photo-container" onclick="openModal('C:/html/portfolio/image/65f895f5-f091-4345-9811-eb7a780e43b1.jpg', 'Candid Moment', 'A candid shot capturing genuine emotion.')">
+                        <img src="C:/html/portfolio/image/65f895f5-f091-4345-9811-eb7a780e43b1.jpg" alt="Candid Moment">
+                    </div>
+                    <h3 class="photo-title">Candid Moment</h3>
+                    <p class="photo-caption">A candid shot capturing genuine emotion.</p>
+                </div>
+                
+                <div class="photo-card">
+                    <div class="photo-container" onclick="openModal('C:/html/portfolio/image/b4f8516a-5163-41a8-98b4-2919b2e95573.jpg', 'Professional Shot', 'A professional composition with technical excellence.')">
+                        <img src="C:/html/portfolio/image/b4f8516a-5163-41a8-98b4-2919b2e95573.jpg" alt="Professional Shot">
+                    </div>
+                    <h3 class="photo-title">Professional Shot</h3>
+                    <p class="photo-caption">A professional composition with technical excellence.</p>
+                </div>
+            </div>
+            
+            <button class="back-btn" onclick="hideGallery()">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function showGallery() {
+            document.querySelector('.main-content').style.display = 'none';
+            document.getElementById('gallery').classList.add('active');
+        }
+
+        function hideGallery() {
+            document.getElementById('gallery').classList.remove('active');
+            document.querySelector('.main-content').style.display = 'block';
+        }
+
+        function openModal(imagePath, title, caption) {
+            document.getElementById('imageModal').style.display = 'block';
+            document.getElementById('modalImage').src = imagePath;
+            document.getElementById('modalCaption').innerHTML = `<strong>${title}</strong><br>${caption}`;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
